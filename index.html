@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>元旦祝福</title>
+<style>
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #07080d; }
+iframe { border: none; width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+<iframe id="view" allowfullscreen allow="autoplay; fullscreen"></iframe>
+<script>
+  // 内层地址：sharecode 保留不动（已填好你的烟花链接；要嵌别的页面就换这里）
+  const INNER_URL = 'https://new-year-fireworks-03943.app.workbuddy.host/?sharecode=GTDZXNFCE7';
+
+  // 自动把外层网址里的 to / from / msg 拼到内层 iframe 地址后面
+  const inner = new URL(INNER_URL);
+  const outer = new URLSearchParams(location.search);
+  for (const key of ['to', 'from', 'msg']) {
+    const val = outer.get(key);
+    if (val && val.trim()) inner.searchParams.set(key, val.trim());
+  }
+  document.getElementById('view').src = inner.toString();
+</script>
+</body>
+</html>
